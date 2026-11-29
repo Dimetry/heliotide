@@ -525,7 +525,7 @@ footer:hover, footer:focus-within { opacity: .85; }
 
 /* Round 6c/6d (11-26) */
 /* Until the release: a plain badge with Dima's words, nothing opens. */
-.store.soon { display: inline-flex; flex-direction: column; justify-content: center; height: 46px; padding: 0 18px; border-radius: 10px; background: #000; color: #fff; line-height: 1; text-align: left; cursor: default; box-shadow: inset 0 0 0 1px #a6a6a6; -webkit-user-select: none; user-select: none; }
+.store.soon { display: inline-flex; flex-direction: column; justify-content: center; height: 46px; padding: 0 18px; border-radius: 10px; background: #000; color: #fff; line-height: 1; text-align: left; cursor: pointer; text-decoration: none; box-shadow: inset 0 0 0 1px #a6a6a6; -webkit-user-select: none; user-select: none; }
 .store.soon small { font-size: 11px; font-weight: 500; letter-spacing: .01em; }
 .store.soon b { font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin-top: 2px; }
 @media (prefers-color-scheme: dark) { .store.soon { background: #fff; color: #000; box-shadow: none; } }
