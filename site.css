@@ -279,7 +279,7 @@ html:not(.landed) .orb { pointer-events: none; }
 .homebar { left: 50%; width: calc(var(--p) * 140); margin-left: calc(var(--p) * -70); bottom: calc(var(--p) * 9); height: calc(var(--p) * 5); border-radius: 9px; background: #fff; }
 .chatapp .round.l { color: inherit; } .ctitle i { font-style: normal; font-size: calc(var(--p) * 10); font-weight: 700; padding: calc(var(--p) * 2) calc(var(--p) * 5); border-radius: calc(var(--p) * 5); background: var(--ink); color: var(--base); vertical-align: .12em; }
 .ctitle { top: calc(var(--p) * 62); left: calc(var(--p) * 74); display: flex; flex-direction: column; font-size: calc(var(--p) * 18); } .ctitle span { font-size: calc(var(--p) * 13); color: var(--quiet); }
-.bubbles { left: calc(var(--p) * 16); right: calc(var(--p) * 16); top: calc(var(--p) * 108); bottom: calc(var(--p) * 92); display: flex; flex-direction: column; justify-content: flex-end; gap: calc(var(--p) * 10); overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 calc(var(--p) * 34)); mask: linear-gradient(transparent, #000 calc(var(--p) * 34)); } .bubbles > * { flex: none; }
+.bubbles { left: calc(var(--p) * 16); right: calc(var(--p) * 16); top: calc(var(--p) * 108); bottom: 0; padding-bottom: calc(var(--p) * 92); display: flex; flex-direction: column; justify-content: flex-end; gap: calc(var(--p) * 10); overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 calc(var(--p) * 34)); mask: linear-gradient(transparent, #000 calc(var(--p) * 34)); } .bubbles > * { flex: none; }
 .bub { align-self: flex-start; max-width: 82%; font-size: calc(var(--p) * 17); line-height: 1.25; }
 .bub small { display: block; font-size: calc(var(--p) * 12); margin: 0 0 calc(var(--p) * 3) calc(var(--p) * 13); color: var(--quiet); }
 .bub span { display: inline-block; padding: calc(var(--p) * 10) calc(var(--p) * 14); border-radius: calc(var(--p) * 20); background: var(--app-card); }
@@ -965,3 +965,8 @@ body { background: var(--page); }
 /* World / Near me with the app's symbols (globe, location). */
 #chat .segments button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 #chat .segments .ic { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Tighter letters on the drawn screens (Dima, 11-29: chat and alerts looked stretched). Apple tracking: 17 pt -0.43, 15 pt -0.23, 13 pt -0.08. */
+.bub span, .field > span, .ctitle b { letter-spacing: -.026em; }
+.bub small, .ctitle span, .note time { letter-spacing: -.008em; }
+.note b, .note p { letter-spacing: -.02em; }

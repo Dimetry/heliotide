@@ -82,7 +82,7 @@ class LivingFace {
   constructor() {
     this.parts = EMOTIONS.sleepy.map((p) => p.map((q) => [q[0], q[1], 0, 0]));
     this.name = "sleepy";
-    this.eye = [new Spring(360, 31), new Spring(360, 31)];     // the eyes are quick
+    this.eye = [new Spring(200, 26), new Spring(200, 26)];     // the eyes are quick
     this.head = [new Spring(130, 18), new Spring(130, 18)];      // the ball follows, a touch too far and back
     this.blinkAt = 3;
     this.time = 0;
@@ -100,8 +100,8 @@ class LivingFace {
           let tx = q[0], ty = q[1];
           if (i === 2 && up) { tx = mix(tx, AGAPE[k][0], up); ty = mix(ty, AGAPE[k][1], up); }
           // Each point is a spring too: an expression arrives with a tiny overshoot, like skin.
-          p[2] += ((tx - p[0]) * 720 - p[2] * 43) * h / steps;
-          p[3] += ((ty - p[1]) * 720 - p[3] * 43) * h / steps;
+          p[2] += ((tx - p[0]) * 300 - p[2] * 32) * h / steps;
+          p[3] += ((ty - p[1]) * 300 - p[3] * 32) * h / steps;
           p[0] += p[2] * h / steps;
           p[1] += p[3] * h / steps;
         }

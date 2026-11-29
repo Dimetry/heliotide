@@ -286,8 +286,11 @@ function addBubble(el, quiet) {
     if (Math.abs(dy) > 0.5) { c.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 560, easing: soft }); }
   }
   el.style.transformOrigin = mine ? "100% 100%" : "0 100%";
-  el.animate(mine ? [{ opacity: 0.6, transform: "translateY(30%) scale(.94)" }, { opacity: 1, transform: "none" }]
-                  : [{ opacity: 0, transform: "translateY(18%) scale(.95)" }, { opacity: 1, transform: "none" }], { duration: mine ? 380 : 560, easing: soft });
+  // It rises from under the field together with the others (Dima, 11-29: a new one was cut and lagged): it starts
+  // one step lower, where the list was, so nothing overlaps and nothing is clipped.
+  const rise = el.offsetHeight + (parseFloat(getComputedStyle(box).rowGap) || 0);
+  el.animate(mine ? [{ opacity: 0.6, transform: `translateY(${rise}px) scale(.96)` }, { opacity: 1, transform: "none" }]
+                  : [{ opacity: 0, transform: `translateY(${rise}px) scale(.96)` }, { opacity: 1, transform: "none" }], { duration: 560, easing: soft });
 }
 function say(quiet) {
   const talk = ROOMS[room].talk, [who, from, text] = talk[said++ % talk.length], el = document.createElement("div");

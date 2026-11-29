@@ -410,7 +410,8 @@ function stepPals(dt) {
     if (!p.r || now_ - (p.rAt ?? -9) > 0.5) { p.r = p.el.getBoundingClientRect(); p.rAt = now_; palPhone = $("#chat .phone").getBoundingClientRect(); }
     const fx = palPhone.left + palPhone.width / 2 - p.r.left - p.r.width / 2, fy = palPhone.top + palPhone.height * 0.55 - p.r.top - p.r.height / 2, fd = Math.hypot(fx, fy) || 1;
     const aim = [fx / fd, fy / fd];
-    const face_ = talking ? (Math.floor(now_ * c.talk[2]) % 2 ? c.talk[0] : c.talk[1]) : palFace(c, p.t);
+    const face_ = talking ? (Math.floor(now_ * c.talk[2] * 0.45) % 2 ? c.talk[0] : c.talk[1]) : palFace(c, p.t);
+    const env = talking ? Math.sin(Math.min(1, (p.talk - now_) / 1.5) * Math.PI) : 0;   // hops and shakes swell in and out (Dima, 11-29: smoother)
     p.face.step(dt, face_, aim);
     const nod = talking && c.nod ? Math.sin(Math.min(1, (p.talk - now_) / 1.5) * Math.PI) * 0.25 : 0;
     // The whole face turns to the chat (not only the eyes), with a small calm sway.
@@ -419,7 +420,7 @@ function stepPals(dt) {
     const k = p.k, eo = (v) => 1 - (1 - v) ** 3, eio = (v) => v < 0.5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2;
     const e1 = eio(Math.min(1, k / 0.45)), e2 = k < 0.45 ? 0 : eio((k - 0.45) / 0.55);
     const x = p.side * (95 - 175 * e1 + 80 * e2), lift = -Math.sin(Math.PI * Math.min(1, k * 1.1)) * 26;
-    const hop = talking && c.hop ? -Math.abs(Math.sin(now_ * 11)) * c.hop : 0, shake = talking && c.shake ? Math.sin(now_ * 30) * c.shake : 0;
+    const hop = c.hop ? -(1 - Math.cos(now_ * 8)) / 2 * c.hop * env : 0, shake = c.shake ? Math.sin(now_ * 13) * c.shake * 0.7 * env : 0;
     const tilt = c.tilt;
     p.el.style.transform = `translate(calc(${x.toFixed(1)}% + ${shake.toFixed(1)}px), ${(Math.sin(p.t * c.bob[0]) * c.bob[1] + hop + nod * 16 + lift).toFixed(1)}px) rotate(${tilt}deg) scale(${((0.75 + 0.25 * e1) * p.g).toFixed(3)})`;
     const front = k > 0.45 ? "2" : "0";                       // behind the phone until it is out past the edge
