@@ -14,6 +14,29 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved) { gtag("consent", "update", { analytics_storage: saved }); }
   gtag("js", new Date());
+  // What people do (Dima, 11-30): taps on the App Store button (the key event), on the Kp levels, the chat rooms,
+  // the orb and the footer pages; which parts of the page they reach. Only real taps count.
+  var sent = {}, orbAt = 0;
+  document.addEventListener("click", function (e) {
+    if (!e.isTrusted || !e.target.closest) { return; }
+    var t = e.target, part = t.closest("section[id]"), where = part ? part.id : "page";
+    var store = t.closest("a.store");
+    if (store) { gtag("event", "app_store_click", { place: where, link_url: store.href }); return; }
+    var seg = t.closest(".segments button");
+    if (seg) { gtag("event", where === "chat" ? "chat_room_pick" : "level_pick", { value_name: seg.textContent.trim(), place: where }); return; }
+    var orb = t.closest("button.orb");
+    if (orb) { var now = Date.now(); if (now - orbAt > 4000) { orbAt = now; gtag("event", "orb_tap", { place: (orb.parentNode.dataset && orb.parentNode.dataset.orb) || where }); } return; }
+    var a = t.closest("a[href]");
+    if (a && a.host === location.host && !a.hash) { gtag("event", "page_link_click", { link_text: a.textContent.trim(), link_url: a.href, place: where }); }
+  }, true);
+  function watchParts() {
+    if (!("IntersectionObserver" in window)) { return; }
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { var id = x.target.id; if (x.isIntersecting && !sent[id]) { sent[id] = 1; gtag("event", "section_view", { section: id }); io.unobserve(x.target); } });
+    }, { threshold: 0.35 });
+    [].forEach.call(document.querySelectorAll("section.part[id]"), function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", watchParts); } else { watchParts(); }
   var s = document.createElement("script");
   s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + ID;
   document.head.appendChild(s);
