@@ -367,7 +367,7 @@ const pals = [...document.querySelectorAll(".pal")].map((el, i) => {
   el.style.setProperty("--g", rgbOf(c[1]));
   return { el, ctx: el.querySelector("canvas").getContext("2d"), path: el.querySelector("path"), face: new LivingFace(), c, out: new Spring(9, 5.6), t: 5 * i, talk: 0, at: [0.3, 0.95, 1.6, 2.25][i] ?? 1, k: 0, side: i < 2 ? 1 : -1 };
 });
-let palsOn = false, palDrawn = 0, palsSince = 0, palPhone = null;
+let palsOn = false, palsSince = 0, palPhone = null;
 if (pals.length) {
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !palsOn) { palsSince = now_; } palsOn = e.isIntersecting; }, { threshold: 0.4 }).observe($("#chat"));
   // When somebody else writes, one of the friends "says" it: a few quick happy faces and small hops.
@@ -426,10 +426,8 @@ function stepPals(dt) {
     const front = k > 0.45 ? "2" : "0";                       // behind the phone until it is out past the edge
     if (p.el.style.zIndex !== front) { p.el.style.zIndex = front; }
   }
-  // Their clouds turn slowly: drawn ten times a second, small.
-  palDrawn += dt;
-  if (any && palBall && palDrawn > 0.1) {
-    palDrawn = 0;
+  // Their clouds turn with every frame (Dima, 12-04: ten times a second looked jerky), small: 112 px each.
+  if (any && palBall) {
     for (const p of pals) {
       if (!(p.k > 0) || p.ct === undefined) { continue; }   // a hidden friend is not drawn (and never breaks the frame)
       palBall.draw({ time: p.ct, energy: 0.1, roll: [0.3 * Math.sin(p.t * 0.31), 0.2 * Math.sin(p.t * 0.23)], cMain: p.c[1], cLow: p.c[3], cMid: p.c[2], cHigh: p.c[0] });
@@ -472,9 +470,8 @@ function drawScreens() {
 let last = performance.now() / 1000, sinceScreens = 1;
 function frame(ms) {
   requestAnimationFrame(frame);
-  // Another window is in front: draw less, the computer needs its power elsewhere.
-  // A phone draws at most 30 frames a second (it stays cool); another window in front: draw less still.
-  if (ms / 1000 - last < (touch.matches ? 0.03 : document.hasFocus() ? 0.012 : 0.06)) { return; }
+  // A phone draws at most 30 frames a second (it stays cool); another window in front: also 30 (Dima, 12-04: 15 looked jerky).
+  if (ms / 1000 - last < (touch.matches ? 0.03 : document.hasFocus() ? 0.012 : 0.03)) { return; }
   const now = ms / 1000, real = clamp(now - last, 0, 0.25), dt = Math.min(real, 0.05);
   last = now;
   now_ += real;
