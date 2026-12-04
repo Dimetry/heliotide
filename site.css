@@ -970,3 +970,5 @@ body { background: var(--page); }
 .bub span, .field > span, .ctitle b { letter-spacing: -.026em; }
 .bub small, .ctitle span, .note time { letter-spacing: -.008em; }
 .note b, .note p { letter-spacing: -.02em; }
+/* Widgets row in the middle when it fits (Dima, 12-04); when it does not fit, the auto margins are 0 and the row still scrolls from the left edge. */
+.rail > :first-child { margin-left: auto; } .rail > :last-child { margin-right: auto; }
