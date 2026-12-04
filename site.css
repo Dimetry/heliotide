@@ -974,3 +974,5 @@ body { background: var(--page); }
 .rail > :first-child { margin-left: auto; } .rail > :last-child { margin-right: auto; }
 /* Kp levels switch on a tablet standing up (761–899 px): its box shrank to 180 px and the words ran together (Dima, 12-04). */
 @media (min-width: 761px) and (max-width: 899px) and (orientation: portrait) { #status .tell > .soft:has(> .segments) { width: min(340px, 100%); } #status .segments { width: 100%; } }
+/* Weather card: the hours row runs to the card's own edge, as in the app; it was cut 16 px inside (Dima, 12-04). */
+#bento .c-wx .cb { overflow: visible; }
