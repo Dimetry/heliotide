@@ -651,7 +651,7 @@ main { overflow-x: clip; }
 /* Weather: the "now" block, then the hours; the row moves sideways inside the card. */
 .wxrow { display: flex; align-items: flex-end; gap: 8px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .wxrow::-webkit-scrollbar { display: none; }
-.wnow { flex: none; width: 140px; } .hrs { display: flex; gap: 4px; }
+.wnow { flex: none; width: 86px; } .hrs { display: flex; gap: 4px; }
 .hrs > div { min-width: 46px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .hrs b { font-size: 13px; font-weight: 600; } .hrs .wx { width: 28px; height: 28px; } .hrs span { font-size: 11px; font-weight: 600; color: #32ade6; } .hrs em { font-style: normal; font-size: 17px; font-weight: 500; }
 /* The two square tiles. */
@@ -970,3 +970,9 @@ body { background: var(--page); }
 .bub span, .field > span, .ctitle b { letter-spacing: -.026em; }
 .bub small, .ctitle span, .note time { letter-spacing: -.008em; }
 .note b, .note p { letter-spacing: -.02em; }
+/* Widgets row in the middle when it fits (Dima, 12-04); when it does not fit, the auto margins are 0 and the row still scrolls from the left edge. */
+.rail > :first-child { margin-left: auto; } .rail > :last-child { margin-right: auto; }
+/* Kp levels switch on a tablet standing up (761–899 px): its box shrank to 180 px and the words ran together (Dima, 12-04). */
+@media (min-width: 761px) and (max-width: 899px) and (orientation: portrait) { #status .tell > .soft:has(> .segments) { width: min(340px, 100%); } #status .segments { width: 100%; } }
+/* Weather card: the hours row runs to the card's own edge, as in the app; it was cut 16 px inside (Dima, 12-04). */
+#bento .c-wx .cb { overflow: visible; }
