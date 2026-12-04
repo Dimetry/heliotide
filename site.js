@@ -827,7 +827,14 @@ setInterval(() => { if (!document.hidden) { live(); } }, 5 * 60e3);
   const shape = [{ base: 0.62, amp: 0.10, k: 1.1, sp: 0.04, len: 0.55 }, { base: 0.48, amp: 0.08, k: 1.9, sp: -0.03, len: 0.4 }, { base: 0.72, amp: 0.07, k: 0.8, sp: 0.025, len: 0.45 }];
   const imgs = { light: SETS.light.map(([rgb]) => ray(rgb)), dark: SETS.dark.map(([rgb]) => ray(rgb)) };
   let on = false, last = 0;
-  const fit = () => { const r = c.getBoundingClientRect(), k = Math.min(1.5, devicePixelRatio || 1); c.width = Math.max(40, Math.round(r.width * k)); c.height = Math.max(40, Math.round(r.height * k)); };
+  // A new size clears the canvas, so it changes only when the size really changed, and the picture is drawn again at
+  // once. Safari on a phone sends "resize" while scrolling (the address bar): that used to blank the card for a moment (Dima, 12-04).
+  const fit = () => {
+    const r = c.getBoundingClientRect(), k = Math.min(1.5, devicePixelRatio || 1);
+    const w = Math.max(40, Math.round(r.width * k)), h = Math.max(40, Math.round(r.height * k));
+    if (w === c.width && h === c.height) { return; }
+    c.width = w; c.height = h; paint(performance.now());
+  };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { fit(); requestAnimationFrame(draw); } }).observe(c);
   addEventListener("resize", () => { if (on) { fit(); } });
   document.addEventListener("visibilitychange", () => { if (on && !document.hidden) { requestAnimationFrame(draw); } });
@@ -835,6 +842,9 @@ setInterval(() => { if (!document.hidden) { live(); } }, 5 * 60e3);
     if (!on || document.hidden) { return; }
     requestAnimationFrame(draw);
     if (ms - last < 40) { return; }
+    paint(ms);
+  }
+  function paint(ms) {
     last = ms;
     const t = ms / 1000, W = c.width, H = c.height, theme = darkMode.matches ? "dark" : "light", set = SETS[theme];
     ctx.clearRect(0, 0, W, H);
