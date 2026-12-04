@@ -972,3 +972,5 @@ body { background: var(--page); }
 .note b, .note p { letter-spacing: -.02em; }
 /* Widgets row in the middle when it fits (Dima, 12-04); when it does not fit, the auto margins are 0 and the row still scrolls from the left edge. */
 .rail > :first-child { margin-left: auto; } .rail > :last-child { margin-right: auto; }
+/* Kp levels switch on a tablet standing up (761–899 px): its box shrank to 180 px and the words ran together (Dima, 12-04). */
+@media (min-width: 761px) and (max-width: 899px) and (orientation: portrait) { #status .tell > .soft:has(> .segments) { width: min(340px, 100%); } #status .segments { width: 100%; } }
